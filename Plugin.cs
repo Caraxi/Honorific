@@ -764,7 +764,7 @@ public unsafe class Plugin : IDalamudPlugin {
             if (title != null) return true;
         }
         
-        if (characterConfig.DefaultTitle.Enabled) {
+        if (characterConfig.DefaultTitle.Enabled && characterConfig.DefaultTitle.IsValid()) {
             title = characterConfig.DefaultTitle;
             return true;
         }
