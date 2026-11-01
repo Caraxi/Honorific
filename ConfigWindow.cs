@@ -1611,7 +1611,7 @@ public class ConfigWindow : Window {
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
         using (ImRaii.PushColor(ImGuiCol.Text, 0, !title.EditorActive && config.DisplayPreviewInConfigWindow)) {
             title.Title ??= string.Empty;
-            modified |= ImGui.InputText($"##title", ref title.Title, Plugin.MaxTitleLength, readOnly ? ImGuiInputTextFlags.ReadOnly  : ImGuiInputTextFlags.None);
+            modified |= ImGui.InputText($"##title", ref title.Title, 128, readOnly ? ImGuiInputTextFlags.ReadOnly  : ImGuiInputTextFlags.CallbackCharFilter, _ => title.Title.Length >= Plugin.MaxTitleLength ? 1 : 0);
             title.EditorActive = ImGui.IsItemActive();
             if (!title.EditorActive && config.DisplayPreviewInConfigWindow) {
                 ImGui.SetCursorScreenPos(ImGui.GetItemRectMin() + ImGui.GetStyle().FramePadding);
