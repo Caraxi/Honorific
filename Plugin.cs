@@ -53,6 +53,7 @@ public unsafe class Plugin : IDalamudPlugin {
 
     public Dictionary<ulong, uint> ModifiedNamePlates = new();
     private readonly CancellationTokenSource pluginLifespan;
+    private readonly ExtendedNameplatePatch? extendedNameplatePatch;
 
     public Plugin(IDalamudPluginInterface pluginInterface) {
         pluginLifespan = new CancellationTokenSource();
@@ -79,6 +80,8 @@ public unsafe class Plugin : IDalamudPlugin {
         windowSystem.AddWindow(configWindow);
         
         PluginService.HookProvider.InitializeFromAttributes(this);
+        extendedNameplatePatch = pluginInterface.Create<ExtendedNameplatePatch>();
+        extendedNameplatePatch?.Apply();
         PluginService.AddonLifecycle.RegisterListener(AddonEvent.PostRefresh, "CharacterInspect", RefreshCharacterInspect);
         PluginService.AddonLifecycle.RegisterListener(AddonEvent.PreDraw, "CharacterInspect", UpdateCharacterInspectAnimation);
         updateNameplateHook?.Enable();
@@ -822,6 +825,7 @@ public unsafe class Plugin : IDalamudPlugin {
         updateNameplateHookNpc?.Dispose();
         updateNameplateHook = null;
         updateNameplateHookNpc = null;
+        extendedNameplatePatch?.Dispose();
 
         PluginService.Commands.RemoveHandler("/honorific");
         windowSystem.RemoveAllWindows();
